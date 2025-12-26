@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Про CSS</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;}
+body.light{--bg:#f5f0e6;--text:#1e1e1e;--card:#fff;--btn:#f59e0b;}
+body.dark{--bg:linear-gradient(120deg,#020617,#0f172a);--text:#fff;--card:#020617;--btn:#38bdf8;}
+body.newyear{--bg:radial-gradient(circle at top,#ffffff 0%,#fee2e2 40%,#7f1d1d 100%);--text:#7f1d1d;--card:#fff;--btn:#dc2626;}
+body{background:var(--bg);color:var(--text);min-height:100vh;transition:.5s;}
+header{text-align:center;padding:50px 20px;position:relative; z-index:2;}
+h1{font-size:64px;margin-bottom:15px;}
+p{font-size:20px;margin-bottom:15px;}
+section{max-width:900px;margin:20px auto;padding:25px;background:var(--card);border-radius:20px;opacity:0;transform:translateY(20px);transition:all 0.8s ease;position:relative; z-index:2;}
+section.visible{opacity:1; transform:translateY(0);}
+.card{background:rgba(0,0,0,0.05);padding:15px;border-radius:12px;margin:10px 0;opacity:0;transform:translateY(20px);transition:all 0.6s ease;}
+.card.visible{opacity:1; transform:translateY(0);}
+button{padding:12px 25px;margin:5px;border:none;border-radius:10px;background:var(--btn);color:var(--text);cursor:pointer;transition:.3s;font-size:16px;}
+button:hover{transform:scale(1.1);}
+h1 span{position:relative;display:inline-block;}
+.hat{display:none;position:absolute;width:120px;height:90px;top:-70px;right:-35px;transform-origin:bottom center;animation:hatMove 2s ease-in-out infinite;}
+body.newyear .hat{display:block;}
+@keyframes hatMove{0%{transform:rotate(18deg)}25%{transform:rotate(25deg) translateY(-2px)}50%{transform:rotate(18deg)}75%{transform:rotate(10deg) translateY(-2px)}100%{transform:rotate(18deg)}}
+@keyframes fall{0%{transform:translateY(0)}100%{transform:translateY(110vh)}}
+@keyframes sway{0%,100%{transform:translateX(0);}50%{transform:translateX(20px);}}
+@keyframes spin{0%{transform:rotate(0deg);}100%{transform:rotate(360deg);}}
+@keyframes fade{0%,100%{opacity:0.3;}50%{opacity:1;}}
+.snow-container{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:1;}
+.snow{position:absolute;color:white;pointer-events:none;font-size:20px;user-select:none;}
+@media(max-width:768px){h1{font-size:36px}p{font-size:16px}section{margin:10px;padding:15px}button{width:100%}.hat{width:80px;height:60px;top:-45px;right:-20px}}
+</style>
+</head>
+<body class="dark">
+
+<header>
+<h1>ПРО CS<span>S
+<svg class="hat" viewBox="0 0 200 150" xmlns="https://chatgpt.com/s/m_694e2f417c58819192058470d97389e2">
+  <path d="M10 100 Q100 0 190 100 Z" fill="#dc2626"/>
+  <circle cx="125" cy="20" r="18" fill="white"/>
+  <rect x="10" y="95" width="180" height="35" rx="18" fill="white"/>
+</svg>
+</span></h1>
+<p>Интерактивный сайт для изучения CSS</p>
+<button onclick="setTheme('light')">🌤 Светлая</button>
+<button onclick="setTheme('dark')">🌙 Тёмная</button>
+<button onclick="setTheme('newyear')">🎄 Новогодняя</button>
+</header>
+
+<section>
+<h2>Что такое CSS?</h2>
+<div class="card">CSS управляет цветами, размерами, шрифтами и анимациями сайта.</div>
+<div class="card">HTML создаёт структуру, CSS делает сайт красивым.</div>
+<div class="card">CSS помогает создавать адаптивные макеты для разных устройств.</div>
+<div class="card">С помощью CSS можно добавлять градиенты, тени и эффекты на элементы.</div>
+</section>
+
+<section>
+<h2>Основные возможности</h2>
+<div class="card">🎨 Цвета, фоны и шрифты</div>
+<div class="card">📐 Flexbox — гибкое расположение элементов</div>
+<div class="card">📐 Grid — сложные сетки с рядами и колонками</div>
+<div class="card">✨ Псевдоклассы :hover, :focus</div>
+<div class="card">🔄 Трансформации: rotate, scale, translate</div>
+<div class="card">📱 Адаптация под мобильные, планшеты и ПК</div>
+<div class="card">💡 Анимации с @keyframes и transition</div>
+<div class="card">🖌 Тени, градиенты, бордеры и эффектные кнопки</div>
+</section>
+
+<section>
+<h2>Советы для начинающих</h2>
+<div class="card">Начни с базовых стилей: цвета, шрифты, отступы.</div>
+<div class="card">Используй инспектор браузера для экспериментов.</div>
+<div class="card">Практикуйся на мини-проектах и анимациях.</div>
+<div class="card">Старайся делать сайт адаптивным и красивым на всех устройствах.</div>
+<div class="card">Не бойся экспериментировать с эффектами и градиентами.</div>
+</section>
+
+<script>
+let snowflakes=[];
+let snowContainer;
+
+function setTheme(t){
+ document.body.className=t;
+ if(t==="newyear") startSnow(); else stopSnow();
+}
+
+function startSnow(){
+ stopSnow();
+ snowContainer = document.createElement('div');
+ snowContainer.className='snow-container';
+ document.body.appendChild(snowContainer);
+
+ for(let i=0;i<50;i++){
+  const s=document.createElement('div');
+  s.className='snow';
+  s.innerHTML='❄';
+  s.style.left = Math.random()*100 + 'vw';
+  s.style.top = Math.random()*100 + 'vh'; // случайная высота
+  s.style.fontSize = (10 + Math.random()*25) + 'px';
+  s.style.opacity = Math.random();
+  const durationFall = 5 + Math.random()*5;
+  const durationSway = 3 + Math.random()*3;
+  const durationSpin = 4 + Math.random()*4;
+  const durationFade = 2 + Math.random()*3;
+  s.style.animation = `fall ${durationFall}s linear infinite, sway ${durationSway}s ease-in-out infinite, spin ${durationSpin}s linear infinite, fade ${durationFade}s ease-in-out infinite`;
+  snowContainer.appendChild(s);
+  snowflakes.push(s);
+ }
+}
+
+function stopSnow(){
+ snowflakes.forEach(s=>s.remove());
+ snowflakes=[];
+ if(snowContainer) snowContainer.remove();
+}
+
+// Появление карточек и секций
+const cards=document.querySelectorAll('.card');
+const sections=document.querySelectorAll('section');
+function showElements(){
+ [...cards,...sections].forEach(el=>{
+  const rect=el.getBoundingClientRect();
+  if(rect.top<window.innerHeight-50){el.classList.add('visible');}
+ });
+}
+window.addEventListener('scroll',showElements);
+window.addEventListener('load',showElements);
+</script>
+
+</body>
+</html>
